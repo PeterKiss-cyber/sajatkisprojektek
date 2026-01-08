@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="hu">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <title>Bejelentkezés</title>
+    <style>
+      body {
+        background-image: url(https://images.pexels.com/photos/1450360/pexels-photo-1450360.jpeg);
+        background-repeat: no-repeat;
+        background-size: cover;
+      }
+      label {
+        color: white;
+      }
+      a {
+        color: white;
+      }
+      a:hover {
+        color: blue;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      class="container w-25 border rounded border-info bg-info bg-opacity-10 my-5"
+    >
+      <form class="my-2" id="bejelentkezesForm">
+        <div class="form-group">
+          <label for="felhasznalonev" class="form-label">Felhasználónév</label
+          ><br />
+          <input
+            type="text"
+            class="form-control"
+            id="felhasznalonev"
+            name="felhasznalonev"
+          />
+          <div class="invalid-feedback">Felhasználónév megadása kötelező!</div>
+        </div>
+
+        <div class="form-group">
+          <label for="jelszo" class="form-label">Jelszó</label><br />
+          <input
+            type="password"
+            name="jelszo"
+            id="jelszo"
+            class="form-control"
+          />
+          <div class="invalid-feedback">A jelszó nem megfelelő!</div>
+        </div>
+
+        <br />
+        <div class="d-flex align-items-center">
+          <input
+            type="checkbox"
+            name="mardjbejelentkezve"
+            id="mardjbejelentkezve"
+            class="form-check"
+          />
+          <label for="mardjbejelentkezve" class="form-label mt-1 mx-2"
+            >Maradj bejelentkezve</label
+          >
+        </div>
+        <div class="form-group">
+          <a href="#" class="mt-2 mx-1">Elfelejteted a jelszavad ?</a>
+        </div>
+        <div class="d-flex justify-content-center">
+          <button
+            type="submit"
+            class="btn btn-success my-2 w-50"
+            id="bejelentkezes"
+          >
+            Bejelentkezés
+          </button>
+        </div>
+      </form>
+    </div>
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+    <script>
+      //inputok és form definiálása
+      const form = document.getElementById("bejelentkezesForm");
+      const felhasznalo = document.getElementById("felhasznalonev");
+      const jelszo = document.getElementById("jelszo");
+      //validáció hozzá adása a form-hoz
+      form.addEventListener("submit", function (e) {
+        e.preventDefault(); //oldal frissülését és form elküldését meggátoljuk még a feltélek be nem következnek
+
+        let isValid = true;
+        //Felhasználónév validálása
+        if (felhasznalo.value.trim() === "") {
+          felhasznalo.classList.add("is-invalid");
+          felhasznalo.classList.remove("is-valid");
+          isValid = false;
+        } else {
+          felhasznalo.classList.remove("is-invalid");
+          felhasznalo.classList.add("is-valid");
+        }
+        //Jelszó validálása
+        if (jelszo.value.length < 6) {
+          jelszo.classList.add("is-invalid");
+          jelszo.classList.remove("is-valid");
+          isValid = false;
+        } else {
+          jelszo.classList.add("is-valid");
+          jelszo.classList.remove("is-invalid");
+        }
+
+        if (isValid) {
+          alert("Sikeres Bejelentkezés");
+        }
+      });
+    </script>
+  </body>
+</html>

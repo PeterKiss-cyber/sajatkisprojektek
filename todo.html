@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="hu">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <style>
+      body {
+        background-image: url(https://images.pexels.com/photos/1450360/pexels-photo-1450360.jpeg);
+        background-repeat: no-repeat;
+        background-size: cover;
+      }
+      label {
+        color: white;
+      }
+      .kijelolt {
+        text-decoration: line-through;
+        color: grey;
+      }
+    </style>
+    <title>To-do lista</title>
+  </head>
+  <body>
+    <div class="container border rounded mx-auto w-25">
+      <form id="feladatForm">
+        <div>
+          <label for="feladatInput" class="form-label"
+            >Add meg a feladatod</label
+          >
+          <input
+            type="text"
+            class="form-control"
+            name="feladatInput"
+            id="feladatInput"
+          />
+          <div class="invalid-feedback">Adj meg egy feladatot!</div>
+          <button type="submit" class="btn btn-success form-control mt-2 mb-2">
+            Hozzáad
+          </button>
+        </div>
+      </form>
+    </div>
+    <div class="container border rounded mx-auto w-25 mt-4">
+      <ul id="lista"></ul>
+    </div>
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+    <script>
+      //definiálom az elemeket
+      const form = document.getElementById("feladatForm");
+      const feladat = document.getElementById("feladatInput");
+      const lista = document.getElementById("lista");
+      //létrehozm a tömböt amibe mentem a feladatokat
+      let feladatok = [];
+      //frissités után betöltöm a mentett feladatokat localStorage-ból
+      document.addEventListener("DOMContentLoaded", () => {
+        const mentetFeladat = localStorage.getItem("feladatok");
+        if (mentetFeladat) {
+          feladatok = JSON.parse(mentetFeladat); // JSON szöveget vissza alakítom
+          feladatok.forEach((feladat) => {
+            hozzaadListaElem(feladat); //Megjelenítjük a feladatokat
+          });
+        }
+      });
+      //validáció
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        if (feladat.value.trim() === "") {
+          feladat.classList.add("is-invalid");
+          feladat.classList.remove("is-valid");
+          return;
+        } else {
+          feladat.classList.add("is-valid");
+          feladat.classList.remove("is-invalid");
+        }
+        //Feladat létrehozása objektumként
+        const ujFeladat = {
+          szoveg: feladat.value.trim(),
+          kesz: false,
+        };
+        //Feladat tárolása és megjelenítése
+        feladatMentese(ujFeladat);
+        feladat.value = "";
+      });
+      //Új feladat mentése
+      function feladatMentese(ujFeladat) {
+        feladatok.push(ujFeladat);
+        hozzaadListaElem(ujFeladat);
+        localStorage.setItem("feladatok", JSON.stringify(feladatok)); // Mentés localStorage-ba
+      }
+      //Feladat hozzáadása a listához
+      function hozzaadListaElem(feladat) {
+        const li = document.createElement("li");
+        li.classList.add(
+          "list-group-item",
+          "d-flex",
+          "align-items-center",
+          "justify-content-between"
+        );
+        //check box legenerálása kész állapothoz
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.classList.add("form-check-input", "me-2");
+        checkbox.checked = feladat.kesz;
+
+        if (feladat.kesz) {
+          li.classList.add("kijelolt");
+        }
+
+        checkbox.addEventListener("change", () => {
+          feladat.kesz = checkbox.checked;
+          if (feladat.kesz) {
+            li.classList.add("kijelolt");
+          } else {
+            li.classList.remove("kijelolt");
+          }
+          localStorage.setItem("feladatok", JSON.stringify(feladatok)); //Frissítés localStorage-ba
+        });
+        //Feladat szövege
+        const span = document.createElement("span");
+        span.innerText = feladat.szoveg;
+        //Törlés gombok létrehozása
+        const torlesGomb = document.createElement("button");
+        torlesGomb.innerText = "❌";
+        torlesGomb.classList.add("btn", "btn-sm", "btn-danger");
+        torlesGomb.addEventListener("click", () => {
+          const index = feladatok.indexOf(feladat);
+          if (index > -1) {
+            feladatok.splice(index, 1);
+            li.remove();
+            localStorage.setItem("feladatok", JSON.stringify(feladatok));
+          }
+        });
+        //Lista elem felépítése
+        li.appendChild(checkbox);
+        li.appendChild(span);
+        li.appendChild(torlesGomb);
+        lista.appendChild(li);
+      }
+    </script>
+  </body>
+</html>
