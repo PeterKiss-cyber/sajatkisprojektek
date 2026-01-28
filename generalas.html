@@ -1,0 +1,46 @@
+<div class="container">
+  <div>
+    <h1 class="text-center">LOL random champ generátor!</h1>
+    <div *ngIf="valasztottChampion as champ" class="text-center">
+      <img
+        *ngIf="champ && champ.kep"
+        [src]="champ.kep"
+        [alt]="champ.kNev"
+        [ngStyle]="{width: champ.kep.includes('Down_Pointing_Backhand_Index') ? '200px' :'100%',
+                    maxWidth: champ.kep.includes('Down_Pointing_Backhand_Index') ? '200px' : '900px',
+                    
+                    objectFit: 'cover',}"
+      />
+      <h1 class="text-center">{{champ.kNev}}</h1>
+      <p *ngIf="!champ.kep">Nincs elérhető kép ehhez a hőshöz.</p>
+    </div>
+  </div>
+
+  <div class="text-center">
+    <select name="" id="" [(ngModel)]="valasztottSzerep">
+      <option value="valasz">Válassz szerepet</option>
+      <option value="jg">Jungle</option>
+      <option value="top">Top</option>
+      <option value="mid">Mid</option>
+      <option value="adc">Adc</option>
+      <option value="sup">Support</option>
+    </select>
+    <button class="btn btn-info w-100" (click)="randomChampKiir()">
+      Generálás
+    </button>
+  </div>
+  <div class="text-center">
+    <button class="btn btn-primary w-50" (click)="randomSzerep()">
+      Random szerep
+    </button>
+    <p>
+      Random champ erről a szerepről:<img
+        *ngIf="valasztottSzerep"
+        [src]="szerepKepek[valasztottSzerep]"
+        alt="{{ valasztottSzerep }} "
+        class="img-fluid"
+        style="width: 40px"
+      />
+    </p>
+  </div>
+</div>
